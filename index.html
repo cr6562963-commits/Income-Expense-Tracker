@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Income & Expense Tracker - record income and expenses and see your balance instantly.">
+  <title>Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== A. HEADER ===== -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M15 7h6v6"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="app-title">Income &amp; Expense Tracker</h1>
+          <p class="app-subtitle">Know what you earn, spend and save.</p>
+        </div>
+      </div>
+      <button type="button" id="themeToggle" class="btn btn-theme" aria-label="Switch between dark and light mode">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeText">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== B. SUMMARY DASHBOARD ===== -->
+    <section class="summary" aria-labelledby="summaryHeading">
+      <h2 id="summaryHeading" class="visually-hidden">Summary</h2>
+
+      <article class="card summary-card income-card">
+        <div class="summary-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+        </div>
+        <div>
+          <p class="summary-label">Total Income</p>
+          <p id="totalIncome" class="summary-amount">₹0.00</p>
+        </div>
+      </article>
+
+      <article class="card summary-card expense-card">
+        <div class="summary-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+        </div>
+        <div>
+          <p class="summary-label">Total Expenses</p>
+          <p id="totalExpenses" class="summary-amount">₹0.00</p>
+        </div>
+      </article>
+
+      <article class="card summary-card balance-card" id="balanceCard">
+        <div class="summary-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.2"/></svg>
+        </div>
+        <div>
+          <p class="summary-label">Current Balance</p>
+          <p id="currentBalance" class="summary-amount">₹0.00</p>
+          <!-- Bonus: balance in another currency -->
+          <p class="converted-row">
+            <span id="convertedBalance" class="converted-amount">Loading rate...</span>
+            <label for="currencySelect" class="visually-hidden">Convert balance to</label>
+            <select id="currencySelect" class="currency-select">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+            </select>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <div class="content-grid">
+
+      <!-- Left column: form + charts -->
+      <div class="left-column">
+
+        <!-- ===== C. ADD TRANSACTION FORM ===== -->
+        <section class="card" aria-labelledby="formHeading">
+          <h2 id="formHeading" class="card-title">Add Transaction</h2>
+
+          <form id="transactionForm" novalidate>
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input type="text" id="description" name="description" placeholder="e.g. Lunch, Pocket money" maxlength="60" autocomplete="off" aria-describedby="descriptionError">
+              <small id="descriptionError" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount (₹)</label>
+              <input type="number" id="amount" name="amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" aria-describedby="amountError">
+              <small id="amountError" class="field-error"></small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type" name="type" aria-describedby="typeError">
+                  <option value="">Select type</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+                <small id="typeError" class="field-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" aria-describedby="categoryError">
+                  <option value="">Select category</option>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Education">Education</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Salary">Salary</option>
+                  <option value="Freelancing">Freelancing</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small id="categoryError" class="field-error"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" aria-describedby="dateError">
+              <small id="dateError" class="field-error"></small>
+            </div>
+
+            <p id="formError" class="form-error" role="alert" hidden></p>
+            <p id="formSuccess" class="form-success" role="status" hidden></p>
+
+            <button type="submit" id="addButton" class="btn btn-primary btn-block">Add Transaction</button>
+          </form>
+        </section>
+
+        <!-- ===== BONUS: INCOME VS EXPENSE CHART ===== -->
+        <section class="card" aria-labelledby="overviewHeading">
+          <h2 id="overviewHeading" class="card-title">Income vs Expenses</h2>
+
+          <div class="overview-row">
+            <div class="category-top">
+              <span>Income</span>
+              <span id="overviewIncome">₹0.00</span>
+            </div>
+            <div class="bar-track"><div id="incomeBar" class="bar-fill bar-income"></div></div>
+          </div>
+
+          <div class="overview-row">
+            <div class="category-top">
+              <span>Expenses</span>
+              <span id="overviewExpenses">₹0.00</span>
+            </div>
+            <div class="bar-track"><div id="expenseBar" class="bar-fill"></div></div>
+          </div>
+
+          <p id="savingsRate" class="savings-text">Add transactions to see how much you save.</p>
+        </section>
+
+        <!-- ===== BONUS: CATEGORY-WISE EXPENSE SUMMARY + CHART ===== -->
+        <section class="card" aria-labelledby="categoryHeading">
+          <h2 id="categoryHeading" class="card-title">Expenses by Category</h2>
+          <ul id="categorySummary" class="category-list"></ul>
+          <p id="categoryEmpty" class="muted-text">No expenses to show yet.</p>
+        </section>
+      </div>
+
+      <!-- Right column: transaction history -->
+      <section class="card history-card" aria-labelledby="historyHeading">
+        <div class="history-header">
+          <h2 id="historyHeading" class="card-title">Transaction History</h2>
+          <button type="button" id="exportButton" class="btn btn-outline">Export CSV</button>
+        </div>
+
+        <!-- Filters keep a long history organised -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filterType">Show</label>
+            <select id="filterType">
+              <option value="all">All types</option>
+              <option value="income">Income only</option>
+              <option value="expense">Expenses only</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory">
+              <option value="all">All categories</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Education">Education</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelancing">Freelancing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <p id="resultCount" class="muted-text result-count" hidden></p>
+
+        <ul id="transactionList" class="transaction-list"></ul>
+
+        <!-- ===== E. EMPTY STATE ===== -->
+        <div id="emptyState" class="empty-state">
+          <svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="12" y="8" width="40" height="48" rx="6"/>
+            <path d="M22 22h20M22 32h20M22 42h12"/>
+          </svg>
+          <p id="emptyMessage">No transactions yet. Start by adding your first transaction!</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Income &amp; Expense Tracker &bull; Milestone Project 1 &bull; Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
